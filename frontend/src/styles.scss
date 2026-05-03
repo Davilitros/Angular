@@ -1,0 +1,22 @@
+/* Importa Bootstrap completo */
+@import "bootstrap/scss/bootstrap";
+
+html, body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f8f9fa;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+.nav-link.active {
+  font-weight: bold;
+  text-decoration: underline !important;
+}

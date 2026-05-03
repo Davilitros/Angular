@@ -1,0 +1,26 @@
+<h2>Estadísticas</h2>
+<p class="text-muted">
+  Comparativa del número de modelos por marca según la API NHTSA.
+  Los datos se cargan en paralelo mediante <code>forkJoin</code>.
+</p>
+
+<div *ngIf="error()" class="alert alert-danger" role="alert">{{ error() }}</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div *ngIf="cargando()" class="text-center py-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Cargando...</span>
+      </div>
+      <p class="mt-2 mb-0">Cargando datos de NHTSA...</p>
+    </div>
+
+    <div *ngIf="!cargando()" style="position: relative; height: 400px;">
+      <canvas baseChart
+        [data]="chartData()"
+        [options]="chartOptions"
+        type="bar">
+      </canvas>
+    </div>
+  </div>
+</div>

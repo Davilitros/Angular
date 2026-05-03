@@ -1,0 +1,75 @@
+<h2>Mis coches favoritos</h2>
+
+<div *ngIf="error()" class="alert alert-danger" role="alert">{{ error() }}</div>
+
+<div class="card mb-4 shadow-sm">
+  <div class="card-header">
+    <strong>{{ editando() ? 'Editar favorito' : 'Añadir nuevo favorito' }}</strong>
+  </div>
+  <div class="card-body">
+    <form [formGroup]="form" (ngSubmit)="guardar()">
+      <div class="row g-2">
+        <div class="col-md-3">
+          <label class="form-label" for="fMarca">Marca *</label>
+          <input id="fMarca" class="form-control" formControlName="marca" />
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="fModelo">Modelo *</label>
+          <input id="fModelo" class="form-control" formControlName="modelo" />
+        </div>
+        <div class="col-md-2">
+          <label class="form-label" for="fAnyo">Año</label>
+          <input id="fAnyo" type="number" class="form-control" formControlName="anyo" />
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="fNotas">Notas</label>
+          <input id="fNotas" class="form-control" formControlName="notas" />
+        </div>
+      </div>
+      <div class="mt-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary" [disabled]="form.invalid">
+          {{ editando() ? 'Guardar cambios' : 'Añadir' }}
+        </button>
+        <button *ngIf="editando()" type="button" class="btn btn-secondary" (click)="cancelar()">
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-header">
+    Total: <strong>{{ favoritos().length }}</strong> favoritos
+  </div>
+  <div class="table-responsive">
+    <table class="table table-striped m-0">
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Marca</th>
+          <th scope="col">Modelo</th>
+          <th scope="col">Año</th>
+          <th scope="col">Notas</th>
+          <th scope="col" class="text-end">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let f of favoritos()">
+          <td>{{ f.id }}</td>
+          <td>{{ f.marca }}</td>
+          <td>{{ f.modelo }}</td>
+          <td>{{ f.anyo || '—' }}</td>
+          <td>{{ f.notas || '—' }}</td>
+          <td class="text-end">
+            <button class="btn btn-sm btn-warning me-1" (click)="editar(f)">Editar</button>
+            <button class="btn btn-sm btn-danger" (click)="eliminar(f.id!)">Eliminar</button>
+          </td>
+        </tr>
+        <tr *ngIf="favoritos().length === 0">
+          <td colspan="6" class="text-center text-muted py-4">No hay favoritos guardados todavía.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

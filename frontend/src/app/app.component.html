@@ -1,0 +1,47 @@
+<header class="bg-dark text-white py-3">
+  <div class="container">
+    <h1 class="m-0 h3">🚗 Coches Favoritos</h1>
+    <p class="m-0 small text-white-50">Aplicación Angular + API NHTSA + API REST propia</p>
+  </div>
+</header>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary" aria-label="Navegación principal">
+  <div class="container">
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#mainNav"
+      aria-controls="mainNav"
+      aria-expanded="false"
+      aria-label="Mostrar menú">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Inicio</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/buscar" routerLinkActive="active">Buscar coches</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/favoritos" routerLinkActive="active">Mis favoritos</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/estadisticas" routerLinkActive="active">Estadísticas</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="container my-4">
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="bg-dark text-white text-center py-3">
+  <div class="container">
+    <p class="m-0">&copy; 2026 - Práctica DAW · Aplicación Angular</p>
+  </div>
+</footer>
