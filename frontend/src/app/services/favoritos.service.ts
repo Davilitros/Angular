@@ -6,7 +6,7 @@ import { Favorito } from '../models/favorito.model';
 @Injectable({ providedIn: 'root' })
 export class FavoritosService {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:3000/api/favoritos';
+  private apiUrl = 'https://angular-wp58.onrender.com/api/favoritos';
 
   listar(): Observable<Favorito[]> {
     return this.http.get<Favorito[]>(this.apiUrl);
