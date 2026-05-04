@@ -1,19 +1,30 @@
-/* Importa Bootstrap completo */
 @import "bootstrap/scss/bootstrap";
 
-html, body {
+html {
   height: 100%;
 }
 
 body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex !important;
+  flex-direction: column !important;
+  background-color: #f8f9fa;
+}
+
+app-root {
   display: flex;
   flex-direction: column;
+  flex: 1;
   min-height: 100vh;
-  background-color: #f8f9fa;
 }
 
 main {
   flex: 1 0 auto;
+}
+
+footer {
+  flex-shrink: 0;
 }
 
 .nav-link.active {
