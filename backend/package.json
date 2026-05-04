@@ -1,6 +1,9 @@
 {
   "name": "coches-favoritos-api",
   "version": "1.0.0",
+  "engines": {
+    "node": "18.x"
+  },
   "description": "API REST para gestión de coches favoritos",
   "main": "server.js",
   "scripts": {
